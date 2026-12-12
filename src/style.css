@@ -1,0 +1,22 @@
+/* ===== Self-hosted fonts with @fontsource ===== */
+@import "@fontsource/archivo/index.css";
+@import "@fontsource/pinyon-script/index.css";
+@import "@fontsource/playfair-display/index.css";
+
+:root{--k:#0a0a0a;--w:#f4f1ea;--r:#e10600;--sf:"Playfair Display",Georgia,serif;--sc:"Pinyon Script","Brush Script MT",cursive;--ui:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+* {box-sizing:inherit}
+html {scroll-padding-top:env(safe-area-inset-top,0px)}
+body {margin:0;background:var(--k);color:var(--w);font:16px/1.6 var(--ui);overflow-x:hidden}
+body::before {content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--k);z-index:70}
+a {color:inherit;text-decoration:none}
+@media(hover:hover){body,a{cursor:none}}
+#cr,#cd{position:fixed;left:0;top:0;pointer-events:none;z-index:200;border-radius:50%}
+#cr{width:46px;height:46px;margin:-23px 0 0 -23px;border:1px solid #fff;mix-blend-mode:difference;background:transparent}
+#cd{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--r)}
+@media(hover:none){#cr,#cd{display:none}}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;color:#fff;mix-blend-mode:difference;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav b{font:28px/1 var(--sc);letter-spacing:0;text-transform:none}nav .l a{margin-left:26px}nav .l{display:none}@media(min-width:760px){nav .l{display:block}}
+.pill{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:10px 22px}
+#ld{position:fixed;inset:0;z-index:100;background:var(--k);display:grid;place-items:center;font:italic 700 clamp(70px,16vw,200px)/1 var(--sf)}#ld i{font:clamp(24px,4vw,50px) var(--sc);color:var(--r)}
+@media(hover:none){#ld i{display:none}}
+@media(hover:hover){#ld i{display:block}}
