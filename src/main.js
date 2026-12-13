@@ -1,3 +1,6 @@
+import "@fontsource/playfair-display/700.css";
+import "@fontsource/playfair-display/700-italic.css";
+import "@fontsource/pinyon-script/400.css";
 import "@fontsource/unbounded/700.css";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/600.css";

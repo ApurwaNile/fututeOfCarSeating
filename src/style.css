@@ -73,3 +73,8 @@ footer small{display:block;margin-top:30px;font-size:12px;letter-spacing:.14em;t
 .sc,.kick,nav b,footer .big2,.ph span,#ld i{font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
 .sc{font-size:clamp(40px,8vw,104px)}.kick{font-size:clamp(20px,2.4vw,28px);letter-spacing:.2em}footer .big2{font-size:clamp(60px,18vw,280px)}
 .h2,.row b,.p b,.lg b,.bx b,#ld{text-transform:uppercase;letter-spacing:.01em}
+:root{--sf:"Playfair Display","Noto Sans Devanagari",Georgia,serif;--sc:"Pinyon Script","Playfair Display",cursive;--ui:"Archivo","Noto Sans Devanagari",system-ui,sans-serif}
+.sc,.kick,nav b,footer .big2,.ph span,#ld i{font-style:normal;font-weight:400;text-transform:none;letter-spacing:0}
+.h2,.row b,.p b,.lg b,.bx b,#ld{font-style:italic;font-weight:700;text-transform:none;letter-spacing:-.01em}
+.sc{font-size:clamp(36px,7vw,92px)}.big{font-size:clamp(48px,12vw,200px)}.kick{font-size:clamp(28px,4vw,48px)}
+footer .big2{font-size:clamp(60px,16vw,240px)}.h2{font-size:clamp(32px,5.5vw,76px)}.row b{font-size:clamp(20px,3.4vw,40px)}.stm{font-size:clamp(24px,4.4vw,60px)}
