@@ -1,9 +1,13 @@
+import "@fontsource/unbounded/700.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/devanagari-400.css";
+import "@fontsource/poppins/devanagari-600.css";
+import "@fontsource/noto-sans-devanagari/400.css";
+import "@fontsource/noto-sans-devanagari/700.css";
 import "@fontsource/archivo/400.css";
 import "@fontsource/archivo/600.css";
 import "@fontsource/archivo/900.css";
-import "@fontsource/playfair-display/700.css";
-import "@fontsource/playfair-display/700-italic.css";
-import "@fontsource/pinyon-script/400.css";
 import "./style.css";
 import * as THREE from "three";
 import gsap from "gsap";
@@ -44,7 +48,7 @@ addEventListener("load",function(){
  function bx(w,h,d,m,x,y,z){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);return o}
  function ex(s,d,b){var g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:5,curveSegments:24});g.translate(0,0,-d/2);return g}
  try{
-  R=new THREE.WebGLRenderer({canvas:$("cv"),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.outputEncoding=THREE.sRGBEncoding;
+  R=new THREE.WebGLRenderer({canvas:$("cv"),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.outputEncoding=THREE.sRGBEncoding;
   sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,.1,100);
   var pm=new THREE.PMREMGenerator(R),es=new THREE.Scene();es.background=new THREE.Color(0x0a0a0a);
   [[0,6,0,10,.2,10],[-7,2,0,.3,4,10],[7,2,0,.3,4,10],[0,2,-7,10,4,.3]].forEach(function(p){var m=new THREE.Mesh(new THREE.BoxGeometry(p[3],p[4],p[5]),new THREE.MeshBasicMaterial({color:0xffffff}));m.position.set(p[0],p[1],p[2]);es.add(m)});
@@ -92,14 +96,14 @@ addEventListener("load",function(){
   var glow=new THREE.Mesh(new THREE.PlaneGeometry(6.5,6.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv2),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));glow.rotation.x=-Math.PI/2;glow.position.y=.02;
   drive=new THREE.Group();drive.add(car,glow);sc.add(drive);ok=true;
  }catch(e){console.error(e)}
- var P={k:0,d:0,x:0,z:0},spinA=0,bz=8,TAU=Math.PI*2,V=ok?new THREE.Vector3():null,tgs=[],
+ var P={k:0,d:0,x:0,z:0,o:0},spinA=0,bz=8,TAU=Math.PI*2,V=ok?new THREE.Vector3():null,tgs=[],
  TAGS=[["d","l","Q19 · Entry & exit","Door access","3.2/5","avg. entry difficulty"],["s","l","Q15 · Seat fit","Headrest","31%","neck-fit problems"],["s","r","Q11–12 · Discomfort","Lumbar support","52%","lower-back discomfort"],["s","l","Q13 · Onset","Cushion","48 min","avg. time to discomfort"],["s","r","Q15 · Seat fit","Thigh support","27%","thigh-support problems"]];
  function rs(){if(!ok)return;var w=H.clientWidth,h=H.clientHeight,a=w/h;R.setSize(w,h,false);cam.aspect=a;bz=Math.max(8,9.2/a);sx=bz*.43*a+4.5;cam.updateProjectionMatrix()}
  if(ok){TAGS.forEach(function(t,i){var el=document.createElement("div");el.className="tg "+t[0]+" "+t[1];el.innerHTML='<i class="dot"></i><div class="bx"><small>'+t[2]+'</small><b>'+t[3]+'</b> <u>'+t[4]+'</u><span>'+t[5]+'</span></div>';$("tags").appendChild(el);tgs.push({el:el,a:anch[i]})});
   rs();addEventListener("resize",function(){rs();ScrollTrigger.refresh()});drive.position.x=rm?0:-sx;
   gsap.ticker.add(function(t,dt){
    wheels.forEach(function(w){w.rotation.z-=(drive.position.x-px)/.44});px=drive.position.x;
-   spinA+=spin.v*(1-P.k)*dt/1000;var a=((spinA%TAU)+TAU)%TAU;if(a>Math.PI)a-=TAU;car.rotation.y=a*(1-P.k);
+   spinA+=spin.v*(1-P.k)*dt/1000;var a=((spinA%TAU)+TAU)%TAU;if(a>Math.PI)a-=TAU;car.rotation.y=a*(1-P.k)+P.o;
    door.rotation.y=P.d*.85;
    var op=1-.88*P.x;red.opacity=op;red.depthWrite=op>.99;gls.opacity=Math.max(.12,op);gls.depthWrite=op>.99;lm.opacity=.2+.5*P.x;sl.opacity=.2+.8*P.x;lumM.emissiveIntensity=.4+.8*P.x;
    var e=P.z,m=1-.75*e,as=cam.aspect,f=as<1?1+(1/as-1)*.45:1,bxp=mx*.8*m,byp=1.3-my*.4*m;
@@ -112,17 +116,17 @@ addEventListener("load",function(){
  for(var i=0;i<8;i++){var l=document.createElement("div");l.className="sl";l.style.top=(18+Math.random()*62)+"%";l.style.width=(20+Math.random()*30)+"vw";H.appendChild(l)}
 
  /* scroll story: rotate, open door, X-ray, zoom to seat, labels */
- var sT=gsap.timeline({scrollTrigger:{trigger:H,start:"top top",end:"+=420%",pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+ var sT=gsap.timeline({scrollTrigger:{trigger:H,start:"top top",end:"+=310%",pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true}});
  sT.to(P,{k:1,duration:2,ease:"power2.inOut"},0).to(".hc",{opacity:.15,scale:.92,duration:2},0).to(".hmw",{opacity:0,duration:1},0)
   .to(P,{d:1,duration:2,ease:"power2.inOut"},2).to(".tg.d",{opacity:1,duration:.6},3.2)
   .to(P,{x:1,duration:1.6,ease:"power1.inOut"},4).fromTo("#scan",{top:"8%",opacity:1},{top:"92%",opacity:0,duration:1.6,ease:"none"},4)
   .to(P,{z:1,duration:2.4,ease:"power2.inOut"},4.8).to("#hud",{opacity:1,duration:.6},5.2)
-  .to(".tg.s",{opacity:1,duration:.7,stagger:.9},6.4).to({},{duration:1.2});
+  .to(".tg.s",{opacity:1,duration:.5,stagger:.3},5.6).to(P,{o:-.5,duration:3.2,ease:"none"},5.4).to({},{duration:.6});
 
  /* standalone seat: exploded layers + heatmap */
  if(window.THREE){try{
   var sv=$("cv2"),RS=new THREE.WebGLRenderer({canvas:sv,alpha:true,antialias:true}),SS=new THREE.Scene(),CS=new THREE.PerspectiveCamera(30,1,.1,60),root=new THREE.Group(),vis2=false,drag=false,lx=0,ly=0,ry=-.8,rx=.12,motors=[],heat=0,zS=6.6,OFF=[[.55,1],[.28,.5],[0,0],[-.3,-.7]];
-  RS.setPixelRatio(Math.min(devicePixelRatio,2));RS.toneMapping=THREE.ACESFilmicToneMapping;RS.toneMappingExposure=1.1;RS.outputEncoding=THREE.sRGBEncoding;SS.add(root);
+  RS.setPixelRatio(Math.min(devicePixelRatio,1.5));RS.toneMapping=THREE.ACESFilmicToneMapping;RS.toneMappingExposure=1.1;RS.outputEncoding=THREE.sRGBEncoding;SS.add(root);
   var pmS=new THREE.PMREMGenerator(RS),esS=new THREE.Scene();esS.background=new THREE.Color(0x0a0a0a);
   [[0,6,0,10,.2,10],[-7,2,0,.3,4,10],[7,2,0,.3,4,10],[0,2,-7,10,4,.3]].forEach(function(q){var m=new THREE.Mesh(new THREE.BoxGeometry(q[3],q[4],q[5]),new THREE.MeshBasicMaterial({color:0xffffff}));m.position.set(q[0],q[1],q[2]);esS.add(m)});
   SS.environment=pmS.fromScene(esS).texture;

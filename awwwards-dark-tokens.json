@@ -1,0 +1,142 @@
+{
+  "projectName": "FOS - Dark Mode Design Tokens",
+  "source": "Extracted from https://www.awwwards.com/websites/dark/ via Playwright",
+  "date": "2026-12-13",
+
+  "colorPalette": {
+    "background": {
+      "primary": "#F8F8F8",    // Light gray - cards, backgrounds
+      "secondary": "#222",     // Dark charcoal - text, contrast
+      "white": "white"
+    },
+    "border": {
+      "gray": "#ededed",         // Light gray borders
+      "thin": "0.5px",           // Thin separator lines
+      "input": "#ededed"         // Input border color
+    },
+    "text": {
+      "primary": "#222",         // Main text color
+      "link": "#222"             // Link color
+    },
+    "accents": {
+      "awards": {
+        "primary": "#502bd8",     // Purple
+        "secondary": "#6749d1",
+        "tertiary": "#917eda"
+      },
+      "jobs": {
+        "primary": "#74bcff",      // Blue
+        "secondary": "#99ccfc",
+        "tertiary": "#b4d7f8"
+      },
+      "inspire": {
+        "primary": "#AAEEC4",      // Green-teal
+        "secondary": "#C8E4D3",
+        "tertiary": "#E2F4E9"
+      },
+      "learn": {
+        "primary": "#FFF083",      // Amber/yellow
+        "secondary": "#FFF9D0",
+        "tertiary": "#fffbe2"
+      },
+      "connect": {
+        "primary": "#FF602C",      // Orange
+        "secondary": "#FFAE94",
+        "tertiary": "#FFC5B1"
+      },
+      "read": {
+        "primary": "#c0ab3c",      // Olive/khaki
+        "secondary": "#CDC38B",
+        "tertiary": "#DBD6C0"
+      },
+      "errors": "#FA5D29"          // Orange-red
+    }
+  },
+
+  "typography": {
+    "fontFamily": "\"Inter Tight\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif",
+    "fontWeights": {
+      "thin": 300,
+      "light": 300,
+      "normal": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800,
+      "black": 900
+    },
+    "fontSizes": {
+      "xsmall": "11px",   // --text-size-small
+      "small": "14px",    // --text-size-primary
+      "medium": "18px",   // --text-size-medium
+      "large": "22px"     // --text-size-large
+    },
+    "lineHeights": {
+      "tight": "15px",    // Heading line-height
+      "normal": "28px"    // Body copy default
+    },
+    "headings": {
+      "h1": {
+        "size": "15px",
+        "weight": 600,
+        "lineHeight": "15px",
+        "color": "#333"
+      }
+    }
+  },
+
+  "spacing": {
+    "gutter": "20px",              // --gutter - space between grid items
+    "headerHeight": "71px",        // --header-height
+    "padInput": "16px",            // --pad-input
+    "textSmall": "11px",           // --text-size-small
+    "nfContainerPad": "6px",       // --nf-container-pad
+    "nfHeight": "54px",            // --nf-height
+
+    "button": {
+      "pad": "24px",               // --button-pad
+      "height": "48px"             // --button-height
+    },
+
+    "borderRadius": {
+      "small": "4px",              // --rounded-small (figure cards)
+      "normal": "8px",             // --rounded-normal
+      "large": "1rem"              // --rounded-large
+    }
+  },
+
+  "layout": {
+    "card": {
+      "width": "439px",
+      "height": "365-373px",
+      "display": "block"
+    },
+    "figure": {
+      "width": "439px",
+      "height": "329px",
+      "borderRadius": "4px"
+    },
+    "cardInfo": {
+      "display": "flex",
+      "flexDirection": "row",
+      "paddingTop": "16px",
+      "width": "439px"
+    },
+    "infoSections": {
+      "left": {
+        "width": "419px",
+        "display": "flex"
+      },
+      "right": {
+        "width": "20-47px",
+        "paddingHorizontal": "20px"
+      }
+    }
+  },
+
+  "notes": {
+    "layoutPattern": "Each site card consists of: figure-rollover (thumbnail) + card-site__info (name on left, awards/tags on right). Cards are 439px wide with flexible height (~365-373px). Background is transparent - relies on bg-primary (#F8F8F8) from the page root.",
+    "colorScheme": "The extracted palette represents dark mode award-winning websites with organized accent color categories (awards, jobs, inspire, learn, connect, read). Primary text is dark (#222/##333) on light backgrounds (#F8F8F8).",
+    "typography": "Inter Tight is the primary font used across the site. Headings/site names are 15px, 600 weight. The design uses a limited but effective color palette organized by purpose/category."
+  }
+}

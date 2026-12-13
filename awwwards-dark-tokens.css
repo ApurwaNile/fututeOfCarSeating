@@ -1,0 +1,158 @@
+# Awwwards Dark Mode Design Tokens
+# Extracted from: https://www.awwwards.com/websites/dark/
+# Date: 2026-12-13
+
+# ============================================================================
+# COLOR PALETTE
+# ============================================================================
+
+# Grayscale / Neutral
+color-bg-primary: "#F8F8F8"    # Light gray (cards, backgrounds)
+color-bg-secondary: "#222"       # Dark charcoal (text, contrast)
+color-bg-white: "white"          # Pure white
+color-border-gray: "#ededed"    # Light gray borders
+color-border-thin: "0.5px"       # Thin separator lines
+color-border-input: "#ededed"   # Input border color
+
+# Primary text
+color-text-primary: "#222"       # Main text color
+color-text-link: "#222"          # Link color
+
+# Accent color categories (from award-winning dark mode sites)
+color-awards-primary: "#502bd8"    # Purple - main award accent
+color-awards-secondary: "#6749d1"   # Lighter purple
+color-awards-tertiary: "#917eda"    # Lightest purple
+
+color-jobs-primary: "#74bcff"      # Blue - job listings
+color-jobs-secondary: "#99ccfc"    # Light blue
+color-jobs-tertiary: "#b4d7f8"     # Very light blue
+
+color-inspire-primary: "#AAEEC4"   # Inspire green-teal
+color-inspire-secondary: "#C8E4D3" # Light green-teal
+color-inspire-tertiary: "#E2F4E9"  # Very light green-teal
+
+color-learn-primary: "#FFF083"     # Learn amber/yellow
+color-learn-secondary: "#FFF9D0"   # Light amber
+color-learn-tertiary: "#fffbe2"    # Very light amber
+
+color-connect-primary: "#FF602C"   # Connect orange
+color-connect-secondary: "#FFAE94" # Light orange
+color-connect-tertiary: "#FFC5B1"  # Very light orange
+
+color-read-primary: "#c0ab3c"      # Read olive/khaki
+color-read-secondary: "#CDC38B"    # Light olive
+color-read-tertiary: "#DBD6C0"     # Very light olive
+
+# Alert/Error
+color-errors: "#FA5D29"            # Orange-red for errors
+color-red: "#FA5D29"               # Red accent
+color-orange: "#FA5D29"            # Orange accent
+
+# ============================================================================
+# TYPOGRAPHY
+# ============================================================================
+
+# Font family
+font-family: "Inter Tight", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+# Font weights
+font-weight-thin: 300;
+font-weight-light: 300;
+font-weight-normal: 400;
+font-weight-medium: 500;
+font-weight-semibold: 600;
+font-weight-bold: 700;
+font-weight-extrabold: 800;
+font-weight-black: 900;
+
+# Typography scale - sizes
+font-size-xsmall: "11px";   // --text-size-small
+font-size-small: "14px";    // --text-size-primary
+font-size-medium: "18px";   // --text-size-medium
+font-size-large: "22px";    // --text-size-large
+
+# Line heights
+line-height-tight: "15px";  // Heading line-height
+line-height-normal: "28px"; // Body copy default
+
+# Heading styles (from site card names)
+h1-font-size: "15px";
+h1-font-weight: 600;
+h1-line-height: "15px";
+h1-color: "#333";           // rgb(34, 34, 34)
+
+# ============================================================================
+# SPACING / LAYOUT
+# ============================================================================
+
+# Grid & spacing
+spacing-gutter: "20px";        // --gutter - space between grid items
+spacing-pad-input: "16px";     // --pad-input - input padding
+spacing-text-small: "11px";    // --text-size-small
+
+# Header
+spacing-header-height: "71px"; // --header-height
+
+# Container/padding
+spacing-nf-container-pad: "6px"; // --nf-container-pad
+spacing-nf-height: "54px";     // --nf-height
+
+# Button spacing
+spacing-button-pad: "24px";    // --button-pad
+spacing-button-height: "48px"; // --button-height
+
+# Border radius
+radius-small: "4px";           // --rounded-small (figure cards)
+radius-normal: "8px";          // --rounded-normal
+radius-large: "1rem";          // --rounded-large
+
+# ============================================================================
+# COMPONENT VARIABLES
+# ============================================================================
+
+# Card dimensions
+card-width: "439px";           // Width of site cards
+card-height: "365-373px";      // Height of site cards (varies slightly)
+
+# Figure/thumbnail
+figure-width: "439px";
+figure-height: "329px";
+figure-border-radius: "4px"; // Border radius for site thumbnails
+
+# Info area layout
+info-pad-top: "16px";          // Padding top on card info section
+
+# Avatar/name area
+avatar-width: "419px";         // Width of left info section (name/avatar)
+
+# Right area (awards/tags)
+right-area-width: "20-47px";   // Width of awards section (varies)
+right-area-pad-horizontal: "20px"; // Horizontal padding on right area
+
+# ============================================================================
+# DEMONSTRATION IMAGES
+# ============================================================================
+
+# Screenshots captured for reference:
+# - awwwards-dark-full.png: Full page screenshot
+# - top-site-1.png: Top dark mode site layout #1
+# - top-site-2.png: Top dark mode site layout #2
+# - top-site-3.png: Top dark mode site layout #3
+# - card-info-1.png: Card info section #1
+# - card-info-2.png: Card info section #2
+# - card-info-3.png: Card info section #3
+# - card-left-1.png: Left avatar section #1
+# - card-left-2.png: Left avatar section #2
+# - card-left-3.png: Left avatar section #3
+# - card-right-1.png: Right awards section #1
+# - card-right-2.png: Right awards section #2
+# - card-right-3.png: Right awards section #3
+# - figure-1.png: Site thumbnail #1
+# - figure-2.png: Site thumbnail #2
+# - figure-3.png: Site thumbnail #3
+
+# ============================================================================
+# SOURCE
+# ============================================================================
+# Data extracted via Playwright from https://www.awwwards.com/websites/dark/
+# 20 .card-site elements found, top 3 analyzed in detail
